@@ -97,9 +97,6 @@ func TryGo(ctx context.Context, opts *Options, fs ...func() error) (ok bool, err
 		return tryExec(ctx, g, nil, fs...), g.Wait()
 	}
 
-	if opts.limit < len(fs) {
-		return false, errors.New("limit cannot be less than the number of funcs")
-	}
 	if opts.prefix == "" {
 		opts.prefix = "anonymous"
 	}
