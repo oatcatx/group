@@ -106,7 +106,7 @@ func TryGo(ctx context.Context, opts *Options, fs ...func() error) (ok bool, err
 		}(time.Now())
 	}
 
-	g, gtx := errgroup.WithContext(ctx)
+	g, ctx := errgroup.WithContext(ctx)
 	limit := len(fs) // limit defaults to number of funcs
 	if opts.limit > 0 {
 		limit = opts.limit
@@ -115,7 +115,7 @@ func TryGo(ctx context.Context, opts *Options, fs ...func() error) (ok bool, err
 	// set timeout for group and fs
 	if opts.timeout > 0 {
 		var cancel context.CancelFunc
-		gtx, cancel = context.WithTimeout(gtx, opts.timeout)
+		ctx, cancel = context.WithTimeout(ctx, opts.timeout)
 		defer cancel()
 	}
 
@@ -125,7 +125,7 @@ func TryGo(ctx context.Context, opts *Options, fs ...func() error) (ok bool, err
 			return
 		}
 	}
-	ok = tryExec(gtx, g, opts, fs...)
+	ok = tryExec(ctx, g, opts, fs...)
 	// group post-execution interceptor
 	if opts.after != nil {
 		defer func() {
