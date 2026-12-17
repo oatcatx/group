@@ -90,9 +90,14 @@ Refer to the example package in this repo
 Verify checks for cycles in the dependency graph by using `group.Verify()` or `Node.Verify()`
 
 ### Graphviz
-Visualize your dependency graph by using
+Visualize your dependency graph with the standalone `graphviz` sub-module:
 
-`(Group).[RenderGraph/RenderGraphImage/RenderGraphToFile/DOT/GraphURL]`
+```go
+import "github.com/oatcatx/group/graphviz"
+
+// graphviz.Render / graphviz.RenderImage / graphviz.RenderToFile / graphviz.DOT / graphviz.URL
+dot, err := graphviz.DOT(ctx, g, nil)
+```
 
 ---
 
